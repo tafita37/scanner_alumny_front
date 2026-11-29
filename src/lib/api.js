@@ -323,6 +323,29 @@ export function getCockpit(auditId, { signal } = {}) {
 }
 
 /* ------------------------------------------------------------
+   Tableau de bord : synthèse du portefeuille d'audits
+   ------------------------------------------------------------ */
+
+/* GET /api/companies/dashboard/ →
+   { compteurs: { total, actifs, a_traiter, en_analyse, rapports_a_generer },
+     kpis: { perte_cumulee: { valeur: number | null, nb_audits, partielle: bool },
+             score_moyen: number | null,
+             delai_moyen_jours: { valeur: number | null, nb_audits } },
+     repartition_secteurs: [{ secteur, nb }],
+     a_traiter: [{ audit_id, company_name,
+                   motif: "documents_manquants" | "extraction_a_verifier" | "questions_en_attente"
+                         | "rapport_a_generer" | "rapport_en_erreur",
+                   nb: number | null, depuis: "AAAA-MM-JJ" }],
+     dossiers: [{ audit_id, siret_number, company_name, secteur,
+                  statut: "documents_en_attente" | "en_cours_analyse" | "analyse" | "rapport_genere",
+                  etape: 1..5, perte_annuelle: number | null, perte_partielle: bool,
+                  score_sante: number | null, derniere_activite: "AAAA-MM-JJ" }] }
+   perte_cumulee et delai_moyen_jours ne portent que sur les audits dont le rapport est généré. */
+export function getDashboard({ signal } = {}) {
+  return apiFetch("/api/companies/dashboard/", { signal });
+}
+
+/* ------------------------------------------------------------
    Rapport PDF remis au client (Module 4) : une seule version par audit,
    chaque génération remplace la précédente.
    ------------------------------------------------------------ */

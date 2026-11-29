@@ -80,7 +80,7 @@ export default function EtapeQuestionnaire({
       <CardHead>
         <h2>Questionnaire d&apos;appoint</h2>
         <Badge tone="warn">{badge}</Badge>
-        <IaTag phase={0}>Questionnaire adaptatif</IaTag>
+        {/* <IaTag phase={0}>Questionnaire adaptatif</IaTag> */}
       </CardHead>
 
       <p className="muted small">
