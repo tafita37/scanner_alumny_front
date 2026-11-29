@@ -83,7 +83,7 @@ export default function NouveauDossierView() {
     nom: null, siret: null, entreprise: null, secteur: null, secteurId: null, contact: null, optin: false
   });
   const [horodatage, setHorodatage] = useState("");
-  const [badgeQuestionnaire, setBadgeQuestionnaire] = useState("déclenché : données publiques partielles");
+  const [badgeQuestionnaire, setBadgeQuestionnaire] = useState("");
   const [sauvegarde, setSauvegarde] = useState("Brouillon enregistré");
   const timerSauvegarde = useRef(null);
 

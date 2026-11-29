@@ -3,33 +3,29 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { SECTEURS } from "@/data/al";
-import { useDossiers } from "@/context/DossiersContext";
-import { lienDossier } from "@/lib/dossiers";
+import { lienDossier, refAudit } from "@/lib/dossiers";
+import { dateCourte, libelleStatut, STATUTS_DASHBOARD } from "@/lib/dashboard";
 import { fmtEur } from "@/lib/format";
 import Card, { CardHead } from "@/components/ui/Card";
 import Badge, { StatusBadge } from "@/components/ui/Badge";
 import Chip from "@/components/ui/Chip";
 import { Table, TableWrap } from "@/components/ui/Misc";
 
-const STATUTS = ["brouillon", "documents en attente", "en cours d'analyse", "analysé", "rapport généré", "archivé"];
-const CONSULTANTS = ["Ny Aina R.", "Tafita A."];
-
-export default function DossiersTable() {
+/* dossiers : champ `dossiers` de GET /api/companies/dashboard/ */
+export default function DossiersTable({ dossiers }) {
   const [secteur, setSecteur] = useState("tous");
   const [statut, setStatut] = useState("tous");
-  const [consultant, setConsultant] = useState("tous");
   const [q, setQ] = useState("");
-  const { dossiers } = useDossiers();
 
   const liste = useMemo(() => {
     const requete = q.toLowerCase().trim();
     return dossiers.filter(d =>
       (secteur === "tous" || d.secteur === secteur) &&
       (statut === "tous" || d.statut === statut) &&
-      (consultant === "tous" || d.consultant === consultant) &&
-      (requete === "" || `${d.client} ${d.ref} ${d.siret}`.toLowerCase().includes(requete))
+      (requete === "" ||
+        `${d.company_name} ${refAudit(d.audit_id)} ${d.siret_number}`.toLowerCase().includes(requete))
     );
-  }, [dossiers, secteur, statut, consultant, q]);
+  }, [dossiers, secteur, statut, q]);
 
   return (
     <Card>
@@ -52,14 +48,7 @@ export default function DossiersTable() {
           onChange={e => setStatut(e.target.value)}
         >
           <option value="tous">Tous les statuts</option>
-          {STATUTS.map(s => <option key={s}>{s}</option>)}
-        </select>
-        <select
-          className="select-auto" value={consultant} aria-label="Filtrer par consultant"
-          onChange={e => setConsultant(e.target.value)}
-        >
-          <option value="tous">Tous les consultants</option>
-          {CONSULTANTS.map(c => <option key={c}>{c}</option>)}
+          {Object.entries(STATUTS_DASHBOARD).map(([cle, label]) => <option key={cle} value={cle}>{label}</option>)}
         </select>
       </div>
 
@@ -69,40 +58,51 @@ export default function DossiersTable() {
             <tr>
               <th>Référence</th><th>Client</th><th>Secteur</th><th>Statut</th>
               <th className="right">Score</th><th className="right">Fuite estimée</th>
-              <th>Consultant</th><th>MAJ</th><th />
+              <th>MAJ</th><th />
             </tr>
           </thead>
           <tbody>
             {liste.length === 0 ? (
-              <tr className="empty-row"><td colSpan={9}>Aucun dossier ne correspond à ces filtres.</td></tr>
-            ) : liste.map(d => (
-              <tr key={d.ref}>
-                <td className="ref">{d.ref}</td>
-                <td>
-                  <span className="cell-strong">{d.client}</span><br />
-                  <span className="tiny faint mono">{d.siret}</span>
-                </td>
-                <td><Badge tone="sky">{d.secteur}</Badge></td>
-                <td><StatusBadge statut={d.statut} /></td>
-                <td className="right">
-                  {d.score !== null
-                    ? <><b>{d.score}</b><span className="faint">/100</span></>
-                    : <span className="faint">—</span>}
-                </td>
-                <td className="right nowrap">
-                  {d.fuite !== null
-                    ? <b style={{ color: "var(--gold)" }}>{fmtEur(d.fuite)}</b>
-                    : <span className="faint">—</span>}
-                </td>
-                <td className="small">{d.consultant}</td>
-                <td className="small faint nowrap">{d.maj}</td>
-                <td>
-                  <div className="tbl-actions">
-                    <Link className="btn btn-icon" href={lienDossier(d.ref)} title="Ouvrir le dossier">→</Link>
-                  </div>
+              <tr className="empty-row">
+                <td colSpan={8}>
+                  {dossiers.length === 0 ? "Aucun dossier pour l'instant." : "Aucun dossier ne correspond à ces filtres."}
                 </td>
               </tr>
-            ))}
+            ) : liste.map(d => {
+              const ref = refAudit(d.audit_id);
+              return (
+                <tr key={d.audit_id}>
+                  <td className="ref">{ref}</td>
+                  <td>
+                    <span className="cell-strong">{d.company_name}</span><br />
+                    <span className="tiny faint mono">{d.siret_number}</span>
+                  </td>
+                  <td>{d.secteur ? <Badge tone="sky">{d.secteur}</Badge> : <span className="faint">—</span>}</td>
+                  <td><StatusBadge statut={libelleStatut(d.statut)} /></td>
+                  <td className="right">
+                    {d.score_sante !== null
+                      ? <><b>{d.score_sante}</b><span className="faint">/100</span></>
+                      : <span className="faint">—</span>}
+                  </td>
+                  <td className="right nowrap">
+                    {d.perte_annuelle !== null ? (
+                      <>
+                        <b style={{ color: "var(--gold)" }}>{fmtEur(d.perte_annuelle)}</b>
+                        {d.perte_partielle && (
+                          <><br /><span className="tiny faint" title="Certaines composantes de la perte n'ont pas pu être calculées">partielle</span></>
+                        )}
+                      </>
+                    ) : <span className="faint">—</span>}
+                  </td>
+                  <td className="small faint nowrap">{dateCourte(d.derniere_activite) ?? "—"}</td>
+                  <td>
+                    <div className="tbl-actions">
+                      <Link className="btn btn-icon" href={lienDossier(ref, d.etape)} title="Ouvrir le dossier">→</Link>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </Table>
       </TableWrap>
