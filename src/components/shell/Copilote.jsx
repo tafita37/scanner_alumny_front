@@ -113,7 +113,7 @@ export default function Copilote() {
 
       <aside className={"copi" + (ouvert ? " is-open" : "")} id="copi" aria-hidden={!ouvert}>
         <div className="copi-head">
-          <p className="copi-sub">Assistant interne, jamais exposé au client</p>
+          <p className="copi-sub">assistant interne, jamais exposé au client</p>
           <div className="row">
             <h3 className="grow">Copilote Alumny</h3>
             <button className="btn btn-icon" type="button" title="Fermer" aria-label="Fermer le Copilote" onClick={fermer}><Icon name="fermer" /></button>

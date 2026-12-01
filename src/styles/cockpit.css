@@ -38,7 +38,7 @@
 
 /* Montant */
 .hero-money { display: flex; flex-direction: column; }
-.hero-money .hand { margin: 0; }
+.hero-money .hand { margin: 0 0 4px; }
 .money {
   font-family: var(--font-title);
   font-size: 60px; font-weight: 700; line-height: 1.05;

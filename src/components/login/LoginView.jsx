@@ -81,12 +81,13 @@ export default function LoginView() {
           </span>
           <span>
             <span className="brand-name">Alumny</span><br />
-            <span className="brand-sub">Scanner &amp; Copilote</span>
+            <span className="brand-sub">Scanner et Copilote</span>
           </span>
         </div>
 
         <div className="login-pitch">
           <h2>L&apos;outil interne des consultants Alumny</h2>
+          <p className="hand">Déployons ensemble</p>
           <p>
             Dépôt des devis, factures et bilans, calcul de la perte sèche par secteur,
             puis rapport d&apos;audit prêt à remettre au client.

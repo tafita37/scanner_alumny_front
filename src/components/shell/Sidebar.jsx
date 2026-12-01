@@ -29,7 +29,7 @@ export default function Sidebar({ onNavigate }) {
         </span>
         <span className="brand-txt">
           <span className="brand-name">Alumny</span><br />
-          <span className="brand-sub">Scanner &amp; Copilote</span>
+          <span className="brand-sub">Scanner et Copilote</span>
         </span>
       </Link>
 

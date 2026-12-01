@@ -94,13 +94,14 @@ export default function DashboardView() {
     >
       <section className="hello">
         <div>
+          {aujourdhui && <p className="hand">{aujourdhui}</p>}
           <h1>
             Bonjour {prenom}
             {compteurs && (compteurs.a_traiter > 0
               ? ` — ${pluriel(compteurs.a_traiter, "dossier")} ${compteurs.a_traiter > 1 ? "demandent" : "demande"} ton attention`
               : " — rien ne demande ton attention pour l'instant")}
           </h1>
-          <p className="muted">{aujourdhui}{aujourdhui && resume ? " · " : ""}{resume}{resume ? "." : ""}</p>
+          {resume && <p className="muted">{resume}.</p>}
         </div>
       </section>
 

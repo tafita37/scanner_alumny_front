@@ -9,6 +9,7 @@
   padding: 20px 24px;
 }
 .hello h1 { font-size: 22px; max-width: 760px; }
+.hello .hand { margin: 0 0 2px; }
 .hello p { margin: 4px 0 0; }
 
 .dash-cols {

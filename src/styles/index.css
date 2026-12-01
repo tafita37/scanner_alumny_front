@@ -21,6 +21,7 @@
 .login-pitch { margin-top: auto; margin-bottom: auto; }
 .login-pitch h2 { color: #fff; font-size: 26px; line-height: 1.2; max-width: 320px; }
 .login-pitch p { color: rgba(255,255,255,.82); font-size: 14.5px; margin: 14px 0 0; max-width: 340px; }
+.login-pitch .hand { color: var(--gold); font-size: 21px; margin-top: 6px; }
 .login-side-foot {
   margin: 0; padding-top: 16px;
   border-top: 1px solid rgba(255,255,255,.18);
@@ -49,7 +50,7 @@
   box-shadow: var(--shadow-m);
   padding: 32px;
 }
-.login-box h1 { font-size: 22px; }
+.login-box h1 { font-size: 22px; text-transform: uppercase; letter-spacing: .04em; }
 .login-box > .muted { margin: 4px 0 0; font-size: 13.5px; }
 .login-fields { gap: 16px; margin-top: 24px; }
 .login-submit { width: 100%; min-height: 40px; margin-top: 4px; }
@@ -81,6 +82,7 @@
   .login-pitch { margin: 0; }
   .login-pitch h2 { font-size: 19px; max-width: none; }
   .login-pitch p { font-size: 13.5px; margin-top: 6px; max-width: none; }
+  .login-pitch .hand { font-size: 18px; margin-top: 2px; }
   .login-side-foot { display: none; }
   .login-main { justify-content: flex-start; padding: 24px 14px 40px; }
   .login-logo { display: none; }
