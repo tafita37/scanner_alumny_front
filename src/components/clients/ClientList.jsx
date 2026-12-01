@@ -1,60 +1,65 @@
 "use client";
 
-import { CLIENTS, STATUT_TON } from "@/data/al";
+import { useMemo } from "react";
 import { initiales } from "@/lib/format";
+import { dateCourte } from "@/lib/dashboard";
+import { texteRecherche } from "@/lib/clients";
 import Card, { CardHead } from "@/components/ui/Card";
-import Badge from "@/components/ui/Badge";
-import { ChipFilter } from "@/components/ui/Chip";
 
-const STATUTS = [
-  { value: "tous", label: "Tous" },
-  { value: "prospect", label: "Prospect" },
-  { value: "audité", label: "Audité" },
-  { value: "accompagné", label: "Accompagné" },
-  { value: "perdu", label: "Perdu" }
-];
-
-export default function ClientList({ statut, onStatut, q, onQ, courant, onSelect }) {
-  const requete = q.toLowerCase().trim();
-  const liste = CLIENTS.filter(c =>
-    (statut === "tous" || c.statut === statut) &&
-    (requete === "" || (c.nom + c.siret + c.dirigeant).toLowerCase().includes(requete))
-  );
+/* clients : réponse de GET /api/companies/clients/ */
+export default function ClientList({ clients, q, onQ, courant, onSelect }) {
+  const liste = useMemo(() => {
+    /* Espaces ignorés pour qu'un SIREN tapé « 812 456 789 » soit retrouvé */
+    const requete = q.toLowerCase().trim();
+    const compacte = requete.replace(/\s+/g, "");
+    if (requete === "") return clients;
+    return clients.filter(c => {
+      const texte = texteRecherche(c);
+      return texte.includes(requete) || (compacte !== "" && texte.replace(/\s+/g, "").includes(compacte));
+    });
+  }, [clients, q]);
 
   return (
     <Card>
       <CardHead>
         <h2>Portefeuille</h2>
         <input
-          type="search" className="head-search" placeholder="Nom, SIRET, dirigeant…"
+          type="search" className="head-search" placeholder="Nom, SIREN, dirigeant…"
           value={q} onChange={e => onQ(e.target.value)}
         />
       </CardHead>
-
-      <ChipFilter options={STATUTS} value={statut} onChange={onStatut} />
 
       <ul className="client-list">
         {liste.length === 0 ? (
           <li style={{ justifyContent: "center", color: "var(--ink-faint)", cursor: "default" }}>Aucun client</li>
         ) : liste.map(c => (
           <li
-            key={c.siret}
-            className={c.siret === courant ? "is-on" : undefined}
-            onClick={() => onSelect(c.siret)}
-            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(c.siret); } }}
+            key={c.id}
+            className={c.id === courant ? "is-on" : undefined}
+            onClick={() => onSelect(c.id)}
+            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(c.id); } }}
             role="button"
             tabIndex={0}
-            aria-pressed={c.siret === courant}
+            aria-pressed={c.id === courant}
           >
-            <span className="cl-ini">{initiales(c.nom)}</span>
+            <span className="cl-ini">{initiales(c.company_name)}</span>
             <span className="grow">
-              <span className="cl-nom">{c.nom}</span><br />
-              <span className="cl-meta">{c.secteur} · {c.dossiers} dossier{c.dossiers > 1 ? "s" : ""}</span>
+              <span className="cl-nom">{c.company_name}</span><br />
+              <span className="cl-meta">
+                {c.secteur?.name ?? "—"} · {c.nb_audits} dossier{c.nb_audits > 1 ? "s" : ""}
+              </span>
             </span>
-            <Badge tone={STATUT_TON[c.statut]}>{c.statut}</Badge>
+            {c.dernier_audit && (
+              <span className="tiny faint nowrap" title="Date du dernier audit">{dateCourte(c.dernier_audit)}</span>
+            )}
           </li>
         ))}
       </ul>
+
+      <p className="hint mt-s">
+        {liste.length} client{liste.length > 1 ? "s" : ""}
+        {liste.length !== clients.length ? ` sur ${clients.length}` : ""}.
+      </p>
     </Card>
   );
 }

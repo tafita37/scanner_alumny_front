@@ -1,79 +1,92 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import PageShell from "@/components/shell/PageShell";
 import ClientList from "@/components/clients/ClientList";
 import ClientFiche from "@/components/clients/ClientFiche";
+import Card from "@/components/ui/Card";
 import Note from "@/components/ui/Note";
-import { CardHead } from "@/components/ui/Card";
-import { IaBlock, IaOut, IaPhase, IaSrc } from "@/components/ui/Ia";
-import { CLIENTS } from "@/data/al";
-import { useUi } from "@/context/UiContext";
-
-const SIGNAUX_COMMERCIAUX = [
-  ["Probabilité de conversion", "3 clients à > 70 %", "classification supervisée · churn / conversion"],
-  ["Risque d'impayé", "1 client signalé", "scoring propre à la clientèle Alumny"],
-  ["Copilote post-audit", "non activé", "RAG sur le rapport et les documents du client"]
-];
+import { Spinner } from "@/components/ui/Misc";
+import { listerClients } from "@/lib/api";
 
 export default function ClientsView() {
-  const [statut, setStatut] = useState("tous");
+  const [clients, setClients] = useState(null);
+  const [erreur, setErreur] = useState(null);
   const [q, setQ] = useState("");
-  const [courant, setCourant] = useState(CLIENTS[0].siret);
-  const { toast } = useUi();
+  const [courant, setCourant] = useState(null);
+  const enCours = useRef(null);
+
+  const charger = useCallback(async () => {
+    enCours.current?.abort();
+    const ctrl = new AbortController();
+    enCours.current = ctrl;
+    setErreur(null);
+    try {
+      const liste = await listerClients({ signal: ctrl.signal });
+      setClients(liste);
+      /* Premier client sélectionné par défaut, ou on garde la sélection s'il existe toujours */
+      setCourant(id => (liste.some(c => c.id === id) ? id : liste[0]?.id ?? null));
+    } catch (err) {
+      if (err.name !== "AbortError") setErreur(err.message);
+    }
+  }, []);
+
+  useEffect(() => {
+    charger();
+    return () => enCours.current?.abort();
+  }, [charger]);
+
+  /* Fiche rechargée après une modification ou un rafraîchissement INSEE :
+     la ligne de la liste suit (raison sociale, NAF, dirigeant). */
+  const majClient = useCallback(fiche => {
+    setClients(liste => liste?.map(c => (c.id === fiche.id
+      ? {
+        ...c,
+        company_name: fiche.company_name,
+        naf_code: fiche.naf_code,
+        dirigeant: fiche.dirigeant ? { first_name: fiche.dirigeant.first_name, name: fiche.dirigeant.name } : null
+      }
+      : c)));
+  }, []);
 
   return (
     <PageShell
       section="Pilotage"
       title="Clients / Entreprises"
-      actions={
-        <>
-          <button
-            className="btn btn-ghost btn-s" type="button"
-            onClick={() => toast("Export CSV du portefeuille (données anonymisées) généré.")}
-          >
-            Exporter la liste
-          </button>
-          <Link className="btn" href="/nouveau-dossier">+ Nouvel audit</Link>
-        </>
-      }
+      actions={<Link className="btn" href="/nouveau-dossier">+ Nouvel audit</Link>}
     >
       <Note tone="blue" ico="◍" className="mb">
-        La fiche <b>Client</b> est pérenne et indépendante des audits : un même SIRET peut porter plusieurs{" "}
-        <b>Dossiers</b> dans le temps (audit initial, puis audit de suivi). Le SIRET est unique sur le Client,
-        pas sur le Dossier.
+        La fiche <b>Client</b> est pérenne et indépendante des audits : un même SIREN peut porter plusieurs{" "}
+        <b>Dossiers</b> dans le temps (audit initial, puis audit de suivi). Le SIREN est unique sur le Client,
+        le SIRET est porté par chaque Dossier.
       </Note>
 
-      <div className="clients-cols">
-        <ClientList
-          statut={statut} onStatut={setStatut}
-          q={q} onQ={setQ}
-          courant={courant} onSelect={setCourant}
-        />
-        <ClientFiche siret={courant} />
-      </div>
+      {erreur && (
+        <Note tone="gold" ico="!" className="mb">
+          Liste des clients indisponible : {erreur}{" "}
+          <button className="btn btn-ghost btn-s" type="button" onClick={charger}>Réessayer</button>
+        </Note>
+      )}
 
-      <IaBlock className="mt">
-        <CardHead>
-          <h2>Signaux commerciaux sur le portefeuille</h2>
-          <IaPhase phase={2} />
-        </CardHead>
-        <p className="small muted">
-          Ces trois briques nécessitent l&apos;historique commercial d&apos;Alumny — conversions, impayés,
-          dossiers de suivi. Elles sont maquettées ici avec des valeurs illustratives pour montrer où elles
-          s&apos;insèrent, et restées volontairement inactives au lancement.
-        </p>
-        <div className="grid g-3 mt">
-          {SIGNAUX_COMMERCIAUX.map(([titre, valeur, source]) => (
-            <IaOut key={titre}>
-              <span className="lbl">{titre}</span>
-              <div className="ia-big">{valeur}</div>
-              <IaSrc>{source}</IaSrc>
-            </IaOut>
-          ))}
+      {!clients ? (
+        !erreur && <p className="muted"><Spinner /> Chargement des clients…</p>
+      ) : clients.length === 0 ? (
+        <Card>
+          <p className="muted" style={{ margin: 0 }}>
+            Aucun client pour l&apos;instant : une fiche est créée au lancement du premier audit d&apos;une entreprise.
+          </p>
+        </Card>
+      ) : (
+        <div className="clients-cols">
+          <ClientList
+            clients={clients}
+            q={q} onQ={setQ}
+            courant={courant} onSelect={setCourant}
+          />
+          {courant !== null && <ClientFiche key={courant} clientId={courant} onMaj={majClient} />}
         </div>
-      </IaBlock>
+      )}
     </PageShell>
   );
 }

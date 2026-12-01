@@ -346,6 +346,48 @@ export function getDashboard({ signal } = {}) {
 }
 
 /* ------------------------------------------------------------
+   Clients : entreprises auditées (une fiche par SIREN, plusieurs audits possibles)
+   ------------------------------------------------------------ */
+
+/* GET /api/companies/clients/ → triés par dernier audit décroissant (ceux sans audit en dernier) :
+   [{ id, siren_number, company_name, naf_code, secteur: { id, name },
+      dirigeant: { first_name, name } | null, nb_audits, dernier_audit: "AAAA-MM-JJ" | null }] */
+export function listerClients({ signal } = {}) {
+  return apiFetch("/api/companies/clients/", { signal });
+}
+
+/* GET /api/companies/clients/<id>/ → fiche :
+   { id, siren_number, company_name, naf_code, creation_date, secteur: { id, name },
+     company_type: { code, label }, city: { name, code_insee, department_code },
+     dirigeant: { first_name, name, job_title, email, phone_number } | null,
+     audits: [{ audit_id, siret_number, audit_date, publication_year, head_count, revenue, profit,
+                statut: "documents_en_attente" | "en_cours_analyse" | "analyse" | "rapport_genere",
+                etape: 1..5, perte_annuelle: number | null, perte_partielle: bool,
+                score_sante: number | null }] }   ← du plus récent au plus ancien
+   Statut, étape, perte et score sont calculés comme sur le tableau de bord.
+   404 { detail } si le client n'existe pas. */
+export function getClient(clientId, { signal } = {}) {
+  return apiFetch(`/api/companies/clients/${encodeURIComponent(clientId)}/`, { signal });
+}
+
+/* PATCH /api/companies/clients/<id>/update/ → fiche complète (même format que getClient).
+   body : { email?, phone_number? } — coordonnées du dirigeant ; tout autre champ est ignoré.
+   Le dirigeant peut être partagé entre plusieurs entreprises : la modification vaut pour toutes.
+   400 par champ ({ email: [msg] }) ou { detail } si le client n'a pas de dirigeant ; 404 si introuvable. */
+export function modifierDirigeantClient(clientId, body) {
+  return apiFetch(`/api/companies/clients/${encodeURIComponent(clientId)}/update/`, { method: "PATCH", body });
+}
+
+/* POST /api/companies/clients/<id>/refresh/ → met à jour raison sociale, code NAF, commune et
+   catégorie juridique depuis l'INSEE (ni le secteur, ni le dirigeant, ni les chiffres des audits) :
+   { client: fiche complète, modifications: [{ champ: "company_name" | "naf_code" | "city" | "company_type",
+                                                avant, apres }] }   ← vide si rien n'a changé
+   404 si le client ou le SIREN (côté INSEE) est introuvable ; 502 si l'INSEE ne répond pas. */
+export function rafraichirClient(clientId) {
+  return apiFetch(`/api/companies/clients/${encodeURIComponent(clientId)}/refresh/`, { method: "POST" });
+}
+
+/* ------------------------------------------------------------
    Rapport PDF remis au client (Module 4) : une seule version par audit,
    chaque génération remplace la précédente.
    ------------------------------------------------------------ */
