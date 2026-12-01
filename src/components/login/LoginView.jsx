@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import LoginArt from "@/components/login/LoginArt";
 import Chip from "@/components/ui/Chip";
@@ -76,6 +77,10 @@ export default function LoginView() {
       <LoginArt />
 
       <section className="login-form">
+        <Image
+          className="login-logo" src="/brand/logo-alumny.png" alt="Alumny — Déployons ensemble"
+          width={813} height={288} priority
+        />
         <div className="login-box">
           <p className="hand">Bon retour parmi nous 👋</p>
           <h2>Connexion consultant</h2>

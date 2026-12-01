@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { NAV } from "@/data/al";
@@ -22,7 +23,9 @@ export default function Sidebar({ onNavigate }) {
   return (
     <aside className="sidebar" id="sidebar">
       <Link className="brand" href="/dashboard">
-        <span className="brand-mark">A</span>
+        <span className="brand-mark">
+          <Image src="/brand/alumny-symbole.png" alt="" width={28} height={28} priority />
+        </span>
         <span className="brand-txt">
           <span className="brand-name">Alumny</span><br />
           <span className="brand-sub">scanner &amp; copilote</span>

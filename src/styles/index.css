@@ -96,6 +96,9 @@
 }
 .login-box .hand { margin: 0 0 2px; }
 
+/* Logo complet (avec la signature « Déployons ensemble ») au-dessus du formulaire */
+.login-logo { display: block; width: 210px; height: auto; margin: 0 auto 4px; }
+
 .pwd-wrap { position: relative; }
 .pwd-eye {
   position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
@@ -125,6 +128,7 @@
   .art-stats > div { display: flex; align-items: baseline; gap: 12px; padding: 12px; }
   .art-stats b { font-size: 22px; }
   .login-form { padding: 26px 18px 42px; }
+  .login-logo { display: none; } /* empilé : le panneau bleu juste au-dessus porte déjà la marque */
   .login-box { padding: 24px 20px; }
 }
 @media (max-width: 560px) {
