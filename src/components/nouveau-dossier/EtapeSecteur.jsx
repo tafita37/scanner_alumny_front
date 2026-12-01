@@ -70,10 +70,10 @@ export default function EtapeSecteur({ dossier, contact, onSecteur, onContact, o
     <Card>
       <CardHead>
         <h2>Secteur d&apos;activité &amp; contact dirigeant</h2>
-        <IaTag phase={1}>Classification du secteur réel</IaTag>
+        {/* <IaTag phase={1}>Classification du secteur réel</IaTag> */}
       </CardHead>
 
-      <IaBlock className="mb">
+      {/* <IaBlock className="mb">
         <div className="row-between" style={{ gap: 12 }}>
           <span className="small">
             <b>Suggestion :</b> secteur <b>BTP</b> — code NAF 43.99C et libellé d&apos;activité
@@ -94,7 +94,7 @@ export default function EtapeSecteur({ dossier, contact, onSecteur, onContact, o
         <IaSrc>
           LLM zero-shot au lancement, fine-tuning une fois un corpus étiqueté accumulé · le consultant tranche toujours
         </IaSrc>
-      </IaBlock>
+      </IaBlock> */}
 
       <p className="muted small">
         Le secteur choisi <b>pilote le moteur de calcul</b> du module 3 et sera figé sur le dossier
