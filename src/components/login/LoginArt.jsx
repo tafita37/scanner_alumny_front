@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 /* Panneau de gauche de la connexion : promesse produit + chiffres clés. */
 
 const STATS = [
@@ -10,7 +12,9 @@ export default function LoginArt() {
   return (
     <section className="login-art">
       <div className="art-brand">
-        <span className="brand-mark">A</span>
+        <span className="brand-mark">
+          <Image src="/brand/alumny-symbole.png" alt="" width={28} height={28} priority />
+        </span>
         <span>
           <span className="brand-name">Alumny</span><br />
           <span className="brand-sub">scanner &amp; copilote</span>

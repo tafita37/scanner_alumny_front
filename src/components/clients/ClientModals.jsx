@@ -1,75 +1,89 @@
 "use client";
 
-import { SECTEURS } from "@/data/al";
+import { useState } from "react";
+import { modifierDirigeantClient } from "@/lib/api";
+import { formatSiren, nomDirigeantClient } from "@/lib/clients";
 import { ModalActions } from "@/components/ui/Modal";
 import Note from "@/components/ui/Note";
-import Card from "@/components/ui/Card";
-import { Field } from "@/components/ui/Misc";
+import { Field, Spinner } from "@/components/ui/Misc";
 
-/* Modification de la fiche : l'API ne fournit ni le statut commercial
-   ni le secteur Alumny — ces deux champs restent saisis par le consultant. */
-export function ModaleEdition({ client, onClose, onValider }) {
+/* Premier message d'erreur d'un champ dans une réponse 400 de DRF ({ email: ["…"] }) */
+const erreurChamp = (data, champ) => (Array.isArray(data?.[champ]) ? data[champ][0] : null);
+
+/* Modification de la fiche : seules les coordonnées du dirigeant sont modifiables.
+   Raison sociale, SIREN et NAF viennent de l'INSEE ; le secteur Alumny est figé.
+   onEnregistre(fiche) reçoit la fiche complète renvoyée par l'API. */
+export function ModaleEdition({ client, onClose, onEnregistre }) {
+  const dirigeant = client.dirigeant;
+  const [email, setEmail] = useState(dirigeant?.email ?? "");
+  const [tel, setTel] = useState(dirigeant?.phone_number ?? "");
+  const [erreurs, setErreurs] = useState({});
+  const [envoi, setEnvoi] = useState(false);
+
+  const enregistrer = async e => {
+    e.preventDefault();
+    /* Seuls les champs modifiés sont envoyés (PATCH partiel) */
+    const body = {};
+    if (email.trim() !== (dirigeant?.email ?? "")) body.email = email.trim();
+    if (tel.trim() !== (dirigeant?.phone_number ?? "")) body.phone_number = tel.trim();
+    if (Object.keys(body).length === 0) {
+      onClose();
+      return;
+    }
+
+    setEnvoi(true);
+    setErreurs({});
+    try {
+      onEnregistre(await modifierDirigeantClient(client.id, body));
+    } catch (err) {
+      const errEmail = erreurChamp(err.data, "email");
+      const errTel = erreurChamp(err.data, "phone_number");
+      setErreurs(errEmail || errTel ? { email: errEmail, phone: errTel } : { general: err.message });
+      setEnvoi(false);
+    }
+  };
+
   return (
-    <>
+    <form onSubmit={enregistrer} noValidate>
       <h2>Modifier la fiche client</h2>
       <p className="small muted">
-        L&apos;API ne fournit jamais le statut commercial ni le secteur Alumny — ces champs restent saisis par le consultant.
+        Seules les coordonnées du dirigeant se modifient ici. Raison sociale, SIREN et code NAF viennent de
+        l&apos;INSEE (bouton « Rafraîchir depuis l&apos;API ») ; le secteur Alumny est figé.
       </p>
       <div className="form-grid mt">
-        <Field label="Raison sociale"><input type="text" defaultValue={client.nom} /></Field>
-        <Field label="SIRET"><input type="text" defaultValue={client.siret} disabled /></Field>
-        <Field label="E-mail du dirigeant"><input type="text" defaultValue={client.email} /></Field>
-        <Field label="Téléphone"><input type="text" defaultValue={client.tel} /></Field>
-        <Field label="Statut commercial">
-          <select defaultValue={client.statut}>
-            {["prospect", "audité", "accompagné", "perdu"].map(s => <option key={s}>{s}</option>)}
-          </select>
+        <Field label="Raison sociale"><input type="text" value={client.company_name} disabled /></Field>
+        <Field label="SIREN"><input type="text" value={formatSiren(client.siren_number)} disabled /></Field>
+        <Field label="Dirigeant">
+          <input type="text" value={[nomDirigeantClient(dirigeant), dirigeant?.job_title].filter(Boolean).join(" · ")} disabled />
         </Field>
-        <Field label="Secteur Alumny par défaut">
-          <select defaultValue={client.secteur}>
-            {SECTEURS.map(s => <option key={s}>{s}</option>)}
-          </select>
+        <Field label="E-mail du dirigeant" htmlFor="client-email" error={erreurs.email}>
+          <input
+            id="client-email" type="email" maxLength={50} autoComplete="off"
+            value={email} onChange={e => setEmail(e.target.value)}
+          />
+        </Field>
+        <Field label="Téléphone" htmlFor="client-tel" error={erreurs.phone}>
+          <input
+            id="client-tel" type="tel" maxLength={50} autoComplete="off"
+            value={tel} onChange={e => setTel(e.target.value)}
+          />
         </Field>
       </div>
-      <ModalActions>
-        <button className="btn btn-ghost" type="button" onClick={onClose}>Annuler</button>
-        <button className="btn" type="button" onClick={onValider}>Enregistrer</button>
-      </ModalActions>
-    </>
-  );
-}
 
-/* Suppression des seuls champs nominatifs : le Client, lui, n'est jamais supprimé. */
-export function ModalePurge({ client, onClose, onValider }) {
-  return (
-    <>
-      <h2>Supprimer les champs nominatifs</h2>
-      <p>Cette action vide le nom du dirigeant, l&apos;e-mail et le téléphone de <b>{client.nom}</b>.</p>
-      <Note tone="gold" ico="⚠" className="mt">
-        Les montants, ratios, scores et l&apos;historique des dossiers sont <b>conservés</b> :
-        ils alimentent le benchmark sectoriel anonymisé.
+      <Note ico="ⓘ" className="mt">
+        Si ce dirigeant est rattaché à plusieurs entreprises, ses nouvelles coordonnées valent pour toutes.
       </Note>
-      <ModalActions>
-        <button className="btn btn-ghost" type="button" onClick={onClose}>Annuler</button>
-        <button className="btn btn-danger" type="button" onClick={onValider}>Supprimer</button>
-      </ModalActions>
-    </>
-  );
-}
 
-export function ModalePreuve({ onClose }) {
-  return (
-    <>
-      <h2>Preuve de consentement</h2>
-      <p className="small muted">Texte affiché au moment de l&apos;opt-in, horodaté et conservé tel quel.</p>
-      <Card flat tint="sky" className="mt small" as="div">
-        « J&apos;autorise Alumny à traiter les données de mon entreprise et mes coordonnées professionnelles
-        dans le cadre de l&apos;audit demandé, et à me recontacter à ce sujet. »
-      </Card>
-      <p className="hint mt-s">Horodatage : 04/02/2026 14:32:07 · IP tronquée · version de texte v3</p>
+      {erreurs.general && (
+        <Note tone="gold" ico="!" className="mt">Enregistrement impossible : {erreurs.general}</Note>
+      )}
+
       <ModalActions>
-        <button className="btn" type="button" onClick={onClose}>Fermer</button>
+        <button className="btn btn-ghost" type="button" onClick={onClose} disabled={envoi}>Annuler</button>
+        <button className="btn" type="submit" disabled={envoi}>
+          {envoi ? <><Spinner /> Enregistrement…</> : "Enregistrer"}
+        </button>
       </ModalActions>
-    </>
+    </form>
   );
 }

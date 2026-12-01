@@ -48,17 +48,6 @@
 .dl-v { font-size: 14px; color: var(--ink); }
 .dl-v b { color: var(--blue); }
 
-.pii {
-  background: var(--gold-soft);
-  border: 1px solid #ecdcc2;
-  border-radius: var(--r-m);
-  padding: 16px;
-}
-.pii-tag {
-  font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase;
-  color: #96682a; font-weight: bold;
-}
-
 .timeline { list-style: none; margin: 0; padding: 0; }
 .timeline li {
   position: relative;
@@ -87,7 +76,6 @@
   .crud-row { width: 100%; }
   .crud-row .btn { flex: 1 1 auto; }
   .timeline li { padding-left: 18px; }
-  .pii { padding: 13px; }
 }
 @media (max-width: 560px) {
   .client-list li { padding: 9px 10px; }
