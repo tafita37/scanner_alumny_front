@@ -26,7 +26,7 @@ export default function ParametresSectoriels({ params, onModifier, onBasculer, e
         <Field label={`Valeur (${param.unite})`} className="mt">
           <input type="text" defaultValue={param.val} onChange={e => { valeur = e.target.value; }} />
         </Field>
-        <Note tone="gold" ico="⚠" className="mt">
+        <Note tone="gold" ico="alerte" className="mt">
           Les dossiers <b>déjà analysés</b> conservent la valeur en vigueur au moment de leur calcul.
           Seuls les futurs calculs utiliseront cette nouvelle valeur.
         </Note>
@@ -75,7 +75,7 @@ export default function ParametresSectoriels({ params, onModifier, onBasculer, e
 
   return (
     <div>
-      <Note tone="blue" ico="⚙" className="mb">
+      <Note tone="blue" ico="parametres" className="mb">
         Ces constantes sont stockées <b>en base</b>, pas codées en dur : modifier un coefficient fait évoluer
         les formules <b>sans redéploiement</b>. La désactivation (soft delete) préserve l&apos;historique
         des calculs déjà réalisés.

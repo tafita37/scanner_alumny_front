@@ -1,3 +1,5 @@
+import Icon from "@/components/ui/Icon";
+
 /* ============================================================
    Signature IA — l'or de la charte marque les briques d'intelligence.
    Le niveau P0/P1/P2 indique la FAISABILITÉ, pas une étape produit.
@@ -10,6 +12,7 @@ export function IaPhase({ phase = 0 }) {
 export function IaTag({ children, phase = 0 }) {
   return (
     <span className="ia">
+      <Icon name="ia" size={12} strokeWidth={2} />
       {children}
       <IaPhase phase={phase} />
     </span>

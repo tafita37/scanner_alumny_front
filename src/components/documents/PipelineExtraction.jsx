@@ -4,6 +4,7 @@ import Card, { CardHead } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import { Bar, Divider, Spinner } from "@/components/ui/Misc";
 import { ETAPES_PIPELINE, categorieDoc } from "@/lib/extraction";
+import Icon from "@/components/ui/Icon";
 
 const CLASSES = { run: "is-run", ok: "is-ok", skip: "is-skip", warn: "is-warn", err: "is-err" };
 
@@ -56,7 +57,7 @@ export default function PipelineExtraction({ doc, enFile, journal, onRelancer })
           const s = doc?.etapes[i] || { statut: "attente", msg: "" };
           return (
             <li key={e.k} className={CLASSES[s.statut] || ""}>
-              <span className="pipe-n">{s.statut === "ok" ? "✓" : s.statut === "err" ? "✕" : e.n}</span>
+              <span className="pipe-n">{s.statut === "ok" ? <Icon name="valider" size={13} strokeWidth={2.5} /> : s.statut === "err" ? <Icon name="fermer" size={13} strokeWidth={2.5} /> : e.n}</span>
               <div>
                 <b>{e.titre}</b>
                 <span>

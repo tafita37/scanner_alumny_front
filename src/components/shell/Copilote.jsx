@@ -11,6 +11,7 @@ import Badge from "@/components/ui/Badge";
 import Tabs, { TabPanel } from "@/components/ui/Tabs";
 import { IaPhase } from "@/components/ui/Ia";
 import { Spinner } from "@/components/ui/Misc";
+import Icon from "@/components/ui/Icon";
 
 const MSG_ACCUEIL = {
   id: 0,
@@ -107,15 +108,15 @@ export default function Copilote() {
           if (window.matchMedia("(max-width: 700px)").matches) document.body.style.overflow = "hidden";
         }}
       >
-        <span className="copi-mark">◈</span> <span>Copilote Alumny</span>
+        <Icon name="ia" size={18} className="copi-mark" /> <span>Copilote</span>
       </button>
 
       <aside className={"copi" + (ouvert ? " is-open" : "")} id="copi" aria-hidden={!ouvert}>
         <div className="copi-head">
-          <p className="hand">assistant interne, jamais exposé au client</p>
+          <p className="copi-sub">Assistant interne, jamais exposé au client</p>
           <div className="row">
             <h3 className="grow">Copilote Alumny</h3>
-            <button className="btn btn-icon" type="button" title="Fermer" onClick={fermer}>✕</button>
+            <button className="btn btn-icon" type="button" title="Fermer" aria-label="Fermer le Copilote" onClick={fermer}><Icon name="fermer" /></button>
           </div>
         </div>
 
@@ -144,9 +145,9 @@ export default function Copilote() {
               <div className="do-list">
                 {COPI_ACTIONS.map(a => (
                   <button key={a.id} className="do-item" type="button" onClick={() => executer(a)}>
-                    <span className="do-ico">{a.ico}</span>
+                    <span className="do-ico"><Icon name={a.ico} /></span>
                     <span className="grow"><b>{a.nom}</b><span>{a.quoi}</span></span>
-                    <span className="do-go">→</span>
+                    <Icon name="suivant" className="do-go" />
                   </button>
                 ))}
               </div>

@@ -10,6 +10,7 @@ import { Bar, Spinner, Table, TableWrap } from "@/components/ui/Misc";
 import Note from "@/components/ui/Note";
 import { useDossiers } from "@/context/DossiersContext";
 import { ETAPES_AUDIT, estEnCours, libelleEtape, lienDossier } from "@/lib/dossiers";
+import Icon from "@/components/ui/Icon";
 
 /* Filtre d'avancement : par défaut, seuls les audits où il reste quelque chose à faire. */
 const AVANCEMENTS = [
@@ -44,7 +45,7 @@ export default function AuditsView() {
     <PageShell
       section="Audit"
       title="Audits"
-      actions={<Link className="btn" href="/nouveau-dossier">+ Nouvel audit</Link>}
+      actions={<Link className="btn" href="/nouveau-dossier"><Icon name="ajouter" /> Nouvel audit</Link>}
     >
       <Card>
         <CardHead>
@@ -126,7 +127,7 @@ export default function AuditsView() {
                   <td>
                     {termine
                       ? <Link className="btn btn-ghost btn-s" href={lienDossier(d.ref)}>Ouvrir</Link>
-                      : <Link className="btn btn-s" href={lienDossier(d.ref)}>Continuer →</Link>}
+                      : <Link className="btn btn-s" href={lienDossier(d.ref)}>Continuer <Icon name="suivant" /></Link>}
                   </td>
                 </tr>
                 );

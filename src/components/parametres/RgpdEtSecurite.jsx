@@ -82,7 +82,7 @@ export function PanneauRgpd() {
           Simuler l&apos;exécution (dry-run)
         </button>
 
-        <Note ico="✓" className="mt">
+        <Note ico="ok" className="mt">
           Ce qui est <b>conservé</b> : SIRET, secteur, montants, ratios, scores et historique de dossiers —
           matière première du futur benchmark sectoriel anonymisé.
         </Note>
@@ -103,7 +103,7 @@ export function PanneauSecurite() {
   "montant_fournitures": null,
   "conditions_paiement_jours": 75
 }`}</pre>
-      <Note ico="✓" className="mt">
+      <Note ico="ok" className="mt">
         Le modèle renvoie bien <code>null</code> pour la valeur absente au lieu de l&apos;halluciner.
       </Note>
       <ModalActions><button className="btn" type="button" onClick={closeModal}>Fermer</button></ModalActions>

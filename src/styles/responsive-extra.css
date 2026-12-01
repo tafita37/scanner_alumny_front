@@ -129,8 +129,6 @@ h1, h2, h3, h4, h5, .kpi-value, .indic-val, .big, .tend-v, .money {
 /* ---------- Téléphones en paysage ---------- */
 @media (max-height: 480px) and (orientation: landscape) {
   .sidebar { padding-top: 14px; }
-  .login-art { padding: 20px 22px; gap: 16px; }
-  .art-stats { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* ---------- Très petits écrans (≤ 360 px) ---------- */

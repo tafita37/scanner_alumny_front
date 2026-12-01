@@ -4,6 +4,7 @@ import Link from "next/link";
 import Card, { CardHead } from "@/components/ui/Card";
 import Note from "@/components/ui/Note";
 import { fmtEur, groupe } from "@/lib/format";
+import Icon from "@/components/ui/Icon";
 
 const nombre = n => (n === null || n === undefined ? null : groupe(n));
 
@@ -43,7 +44,7 @@ export default function RecapOnboarding({ dossier, onSuivant }) {
 
       {brouillon ? (
         <>
-          <Note tone="gold" ico="✎" className="mt">
+          <Note tone="gold" ico="modifier" className="mt">
             Onboarding non terminé : le consentement et le questionnaire d&apos;appoint restent à compléter.
           </Note>
           <div className="row-between mt">
@@ -54,7 +55,7 @@ export default function RecapOnboarding({ dossier, onSuivant }) {
       ) : (
         <div className="row-between mt">
           <span className="hint">Entreprise, contact et consentement enregistrés.</span>
-          <button className="btn" type="button" onClick={onSuivant}>Analyse documentaire →</button>
+          <button className="btn" type="button" onClick={onSuivant}>Analyse documentaire <Icon name="suivant" /></button>
         </div>
       )}
     </Card>

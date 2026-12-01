@@ -4,6 +4,7 @@ import Card, { CardHead } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import { Bar } from "@/components/ui/Misc";
 import { IaBlock, IaPhase, IaTag } from "@/components/ui/Ia";
+import Icon from "@/components/ui/Icon";
 
 const AGENTS = [
   ["Agent d'extraction documentaire", "RAG sur des devis déjà traités"],
@@ -24,7 +25,7 @@ export default function DocumentsAside({ besoins }) {
         <div className="col gap-s">
           {besoins.map(([titre, ok]) => (
             <div className={"complet-row" + (ok ? "" : " ko")} key={titre}>
-              <span className="ic">{ok ? "✓" : "!"}</span>{titre}
+              <span className="ic"><Icon name={ok ? "valider" : "attention"} size={13} strokeWidth={2.25} /></span>{titre}
             </div>
           ))}
         </div>

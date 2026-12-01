@@ -6,6 +6,7 @@ import { Field, Table, TableWrap } from "@/components/ui/Misc";
 import { ModalActions } from "@/components/ui/Modal";
 import { PERMISSIONS, ROLES_FUTURS } from "@/data/parametres";
 import { useUi } from "@/context/UiContext";
+import Icon from "@/components/ui/Icon";
 
 export default function Utilisateurs({ users, onBasculer, estAdmin }) {
   const { toast, openModal, closeModal } = useUi();
@@ -112,8 +113,8 @@ export default function Utilisateurs({ users, onBasculer, estAdmin }) {
               {PERMISSIONS.map(([titre, admin, consultant]) => (
                 <tr key={titre}>
                   <td>{titre}</td>
-                  <td className={"center " + (admin ? "perm-ok" : "perm-no")}>{admin ? "✓" : "—"}</td>
-                  <td className={"center " + (consultant ? "perm-ok" : "perm-no")}>{consultant ? "✓" : "—"}</td>
+                  <td className={"center " + (admin ? "perm-ok" : "perm-no")}>{admin ? <Icon name="valider" aria-label="oui" /> : "—"}</td>
+                  <td className={"center " + (consultant ? "perm-ok" : "perm-no")}>{consultant ? <Icon name="valider" aria-label="oui" /> : "—"}</td>
                 </tr>
               ))}
             </tbody>

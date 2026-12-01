@@ -19,7 +19,7 @@ export default function WizAside({ dossier }) {
     ["SIREN", dossier.siret],
     ["Secteur (figé)", dossier.secteur],
     ["Contact dirigeant", dossier.contact],
-    ["Opt-in RGPD", dossier.optin ? "recueilli ✓" : null],
+    ["Opt-in RGPD", dossier.optin ? "recueilli" : null],
     ["Consultant", user.nom]
   ];
 

@@ -8,6 +8,7 @@ import { Spinner } from "@/components/ui/Misc";
 import {
   MAX_TEXTE, STATUT_QUESTION, TYPES_NUMERIQUES, aProposition, depuisSaisie, formaterReponse, uniteQuestion, versSaisie
 } from "@/lib/questionnaire";
+import Icon from "@/components/ui/Icon";
 
 /* Champ de saisie adapté au type de réponse attendu. */
 function Saisie({ q, valeur, onChange, onValider, disabled, id }) {
@@ -103,10 +104,10 @@ export default function QuestionAgent({ q, numero, variable, verrouillee, docume
         <div className="grow">
           <h3 className="qa-label">{q.label}</h3>
           {q.rationale && <p className="qa-why">{q.rationale}</p>}
-          {variable && <p className="qa-var">◈ alimente le cockpit : <b>{variable}</b></p>}
+          {variable && <p className="qa-var"><Icon name="ia" size={13} /> alimente le cockpit : <b>{variable}</b></p>}
           {docs.length > 0 && (
             <p className="qa-docs">
-              {docs.map((nom, i) => <span key={q.document_ids[i]} title={nom}>📄 {nom}</span>)}
+              {docs.map((nom, i) => <span key={q.document_ids[i]} title={nom}><Icon name="piece" size={13} /> {nom}</span>)}
             </p>
           )}
         </div>
@@ -119,7 +120,7 @@ export default function QuestionAgent({ q, numero, variable, verrouillee, docume
             <div className="ia-out qa-sugg">
               <div className="row-between">
                 <span>
-                  <span className="qa-sugg-t">Proposition de l&apos;agent</span>{" "}
+                  <span className="qa-sugg-t"><Icon name="ia" size={13} /> Proposition de l&apos;agent</span>{" "}
                   <b>{formaterReponse(q, q.suggested_answer)}</b>
                 </span>
                 <button className="btn btn-gold btn-s" type="button" disabled={envoi}

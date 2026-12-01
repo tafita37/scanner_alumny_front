@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { NAV } from "@/data/al";
 import { useUser } from "@/context/UserContext";
 import { logout } from "@/lib/api";
+import Icon from "@/components/ui/Icon";
 
 export default function Sidebar({ onNavigate }) {
   const pathname = usePathname();
@@ -24,11 +25,11 @@ export default function Sidebar({ onNavigate }) {
     <aside className="sidebar" id="sidebar">
       <Link className="brand" href="/dashboard">
         <span className="brand-mark">
-          <Image src="/brand/alumny-symbole.png" alt="" width={28} height={28} priority />
+          <Image src="/brand/alumny-symbole.png" alt="" width={30} height={30} priority />
         </span>
         <span className="brand-txt">
           <span className="brand-name">Alumny</span><br />
-          <span className="brand-sub">scanner &amp; copilote</span>
+          <span className="brand-sub">Scanner &amp; Copilote</span>
         </span>
       </Link>
 
@@ -43,7 +44,7 @@ export default function Sidebar({ onNavigate }) {
               className={pathname === item.href || pathname.startsWith(item.href + "/") ? "is-active" : undefined}
               onClick={onNavigate}
             >
-              <span className="nav-ico">{item.ico}</span>{item.label}
+              <Icon name={item.ico} size={18} className="nav-ico" />{item.label}
             </Link>
           ))}
       </nav>
@@ -57,10 +58,9 @@ export default function Sidebar({ onNavigate }) {
           </span>
           <button
             type="button" title="Se déconnecter" aria-label="Se déconnecter" className="who-out"
-            style={{ color: "var(--sky)", background: "none", border: 0, padding: 0, cursor: "pointer", font: "inherit" }}
             onClick={seDeconnecter}
           >
-            ⏻
+            <Icon name="deconnexion" size={17} />
           </button>
         </div>
       </div>

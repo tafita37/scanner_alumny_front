@@ -7,6 +7,7 @@ import { Divider, Spinner } from "@/components/ui/Misc";
 import { useUi } from "@/context/UiContext";
 import { rechercherEntreprises } from "@/lib/api";
 import { nomDirigeant } from "@/lib/format";
+import Icon from "@/components/ui/Icon";
 
 const INDICE_VIDE = "Tape au moins 3 chiffres du SIRET…";
 
@@ -116,7 +117,7 @@ export default function EtapeEntreprise({ dossier, onChoisir, onSuivant, onSansD
 
   return (
     <Card>
-      <CardHead><h2>Identifier l&apos;entreprise</h2><span className="hand">on part du SIRET 🔎</span></CardHead>
+      <CardHead><h2>Identifier l&apos;entreprise</h2></CardHead>
       <p className="muted small">
         Saisis le SIRET (ou au moins ses 3 premiers chiffres) — l&apos;autocomplétion interroge l&apos;annuaire
         des entreprises pendant la frappe et propose celles dont le SIREN commence par ta saisie.
@@ -156,7 +157,7 @@ export default function EtapeEntreprise({ dossier, onChoisir, onSuivant, onSansD
               disabled={rafraichissement}
               onClick={rafraichir}
             >
-              ↻ Rafraîchir
+              <Icon name="rafraichir" /> Rafraîchir
             </button>
           </div>
           <p className="hint">

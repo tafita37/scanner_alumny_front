@@ -12,6 +12,7 @@ import { Spinner } from "@/components/ui/Misc";
 import Tabs, { TabPanel } from "@/components/ui/Tabs";
 import { PanneauHistorique, PanneauIdentite } from "@/components/clients/FichePanels";
 import { ModaleEdition } from "@/components/clients/ClientModals";
+import Icon from "@/components/ui/Icon";
 
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 
@@ -134,7 +135,7 @@ export default function ClientFiche({ clientId, onMaj }) {
             className="btn btn-ghost btn-s" type="button" onClick={rafraichir} disabled={syncEnCours}
             title="Raison sociale, code NAF, commune et forme juridique, d'après l'INSEE"
           >
-            {syncEnCours ? <><Spinner /> Interrogation de l&apos;INSEE…</> : "↻ Rafraîchir depuis l'API"}
+            {syncEnCours ? <><Spinner /> Interrogation de l&apos;INSEE…</> : <><Icon name="rafraichir" /> Rafraîchir depuis l&apos;API</>}
           </button>
           <button
             className="btn btn-s" type="button" onClick={modifier} disabled={!client.dirigeant}

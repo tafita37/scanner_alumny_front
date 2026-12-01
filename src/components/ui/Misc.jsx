@@ -3,6 +3,7 @@
    ============================================================ */
 
 import { Fragment } from "react";
+import Icon from "@/components/ui/Icon";
 
 /* Barre de progression : <Bar value={62} tint="gold" /> */
 export function Bar({ value = 0, tint, className = "" }) {
@@ -45,7 +46,7 @@ export function Steps({ etapes, courante, atteinte = courante, onAller, classNam
         const classes = "step" + (e.n === courante ? " is-on" : faite ? " is-done" : "");
         const contenu = (
           <>
-            <span className="step-n">{faite ? "✓" : e.n}</span>
+            <span className="step-n">{faite ? <Icon name="valider" size={13} strokeWidth={2.5} /> : e.n}</span>
             <span className="step-t">{e.label}</span>
           </>
         );

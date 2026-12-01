@@ -13,6 +13,7 @@ import { SECTEURS } from "@/data/al";
 import { useAnimatedNumber } from "@/lib/hooks";
 import { groupe } from "@/lib/format";
 import { useUi } from "@/context/UiContext";
+import Icon from "@/components/ui/Icon";
 
 function NombreCluster({ valeur }) {
   const anime = useAnimatedNumber(valeur);
@@ -53,12 +54,12 @@ export default function IntelligenceView() {
               toast("Sources publiques resynchronisées (SIRENE, Pappers, INSEE).", "ok");
             }}
           >
-            ↻ Resynchroniser les sources publiques
+            <Icon name="rafraichir" /> Resynchroniser les sources publiques
           </button>
         </>
       }
     >
-      <Note tone="gold" ico="◈" className="mb">
+      <Note tone="gold" ico="ia" className="mb">
         Cette page rassemble les briques d&apos;intelligence <b>transverses</b> — celles qui ne concernent pas
         un dossier en particulier mais le marché. Les briques liées à un audit sont intégrées directement dans
         les écrans concernés (onboarding, analyse documentaire, cockpit, rapport).

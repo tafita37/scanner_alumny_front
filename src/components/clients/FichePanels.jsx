@@ -169,7 +169,7 @@ export function PanneauHistorique({ client }) {
 
       {audits.length > 1 ? (
         <>
-          <Note tone="gold" ico="↗" className="mt">
+          <Note tone="gold" ico="externe" className="mt">
             {premier.perte_annuelle !== null && dernier.perte_annuelle !== null ? (
               <>
                 {audits.length} audits sur ce client : la perte estimée passe de{" "}

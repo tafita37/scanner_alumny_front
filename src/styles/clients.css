@@ -13,17 +13,17 @@
   display: flex; align-items: center; gap: 11px;
   padding: 11px 12px;
   border: 1px solid var(--line);
-  border-radius: var(--r-m);
+  border-radius: var(--r-s);
   cursor: pointer;
-  transition: border-color .15s, background .15s, transform .15s;
+  transition: border-color .12s, background .12s;
 }
-.client-list li:hover { border-color: var(--blue-2); transform: translateX(2px); }
+.client-list li:hover { border-color: var(--blue-2); }
 .client-list li.is-on { background: var(--blue-soft); border-color: var(--blue); }
 .cl-ini {
-  width: 36px; height: 36px; flex: none; border-radius: 11px;
+  width: 34px; height: 34px; flex: none; border-radius: var(--r-s);
   background: var(--sky-soft); color: #2c6b76;
   display: grid; place-items: center;
-  font-family: var(--font-title); font-weight: 700; font-size: 13px;
+  font-weight: bold; font-size: 12px;
 }
 .client-list li.is-on .cl-ini { background: var(--blue); color: #fff; }
 .cl-nom { font-weight: bold; color: var(--blue); font-size: 13.5px; }
@@ -36,15 +36,14 @@
 }
 .fiche-mark {
   width: 54px; height: 54px; flex: none; border-radius: var(--r-m);
-  background: linear-gradient(140deg, var(--sky), var(--pale));
-  color: var(--blue-dark);
+  background: var(--sky); color: var(--blue-dark);
   display: grid; place-items: center;
-  font-family: var(--font-title); font-weight: 700; font-size: 19px;
+  font-weight: bold; font-size: 17px;
 }
 
 .dl { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px 22px; }
 @media (max-width: 780px) { .dl { grid-template-columns: repeat(2, 1fr); } }
-.dl-k { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-faint); }
+.dl-k { font-size: 12px; color: var(--ink-faint); }
 .dl-v { font-size: 14px; color: var(--ink); }
 .dl-v b { color: var(--blue); }
 

@@ -146,7 +146,7 @@ export function CompositionRapport({ pages }) {
     <Card>
       <CardHead>
         <h3>Composition du rapport</h3>
-        <span className="hand">{pages ? `${pages} pages` : `${PAGES_PREVUES} pages prévues`} 📄</span>
+        <span className="hint">{pages ? `${pages} pages` : `${PAGES_PREVUES} pages prévues`}</span>
       </CardHead>
       <ul className="sections">
         {SECTIONS_RAPPORT.map(([titre, source], i) => (

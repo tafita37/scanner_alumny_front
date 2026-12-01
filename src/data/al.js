@@ -10,15 +10,15 @@ export const SECTEURS = ["BTP", "Services", "Industrie"];
 /* Navigation de la barre latérale : les `href` sont désormais des routes Next. */
 export const NAV = [
   { g: "Audit" },
-  { id: "nouveau", href: "/nouveau-dossier", ico: "✦", label: "Nouvel audit" },
-  { id: "audits", href: "/audits", ico: "▤", label: "Audits" },
+  { id: "nouveau", href: "/nouveau-dossier", ico: "nouvel-audit", label: "Nouvel audit" },
+  { id: "audits", href: "/audits", ico: "audits", label: "Audits" },
   { g: "Pilotage" },
-  { id: "dashboard", href: "/dashboard", ico: "◧", label: "Tableau de bord" },
-  { id: "clients", href: "/clients", ico: "◍", label: "Clients" },
+  { id: "dashboard", href: "/dashboard", ico: "dashboard", label: "Tableau de bord" },
+  { id: "clients", href: "/clients", ico: "clients", label: "Clients" },
   // { g: "Configuration" },
-  // { id: "intel", href: "/intelligence", ico: "◈", label: "Benchmark & veille" },
+  // { id: "intel", href: "/intelligence", ico: "veille", label: "Benchmark & veille" },
   { g: "Configuration" },
-  { id: "parametres", href: "/parametres", ico: "⚙", label: "Paramètres & admin" }
+  { id: "parametres", href: "/parametres", ico: "parametres", label: "Paramètres & admin" }
 ];
 
 /* Où l'IA agit dans l'outil — le niveau (P0/P1/P2) est la faisabilité, pas une étape produit */

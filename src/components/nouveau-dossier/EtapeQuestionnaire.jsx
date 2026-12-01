@@ -40,16 +40,16 @@ export function erreursQuestionnaire(valeurs, siren) {
 function coherence(valeur, reference, libelle) {
   if (reference === null || reference === undefined) return { texte: "Aucune source de recoupement disponible.", ok: null };
   const n = enNombre(valeur);
-  if (n === null) return { texte: `↳ à renseigner pour recouper avec ${libelle}`, ok: null };
-  if (Number.isNaN(n)) return { texte: "↳ valeur non numérique", ok: false };
+  if (n === null) return { texte: `À renseigner pour recouper avec ${libelle}`, ok: null };
+  if (Number.isNaN(n)) return { texte: "Valeur non numérique.", ok: false };
   const ecart = reference === 0 ? (n === 0 ? 0 : 1) : Math.abs(n - reference) / Math.abs(reference);
   const ok = ecart < 0.15;
-  if (ok) return { ok, texte: `↳ cohérent avec ${libelle}` };
+  if (ok) return { ok, texte: `Cohérent avec ${libelle}` };
   return {
     ok,
     texte: reference === 0
-      ? `↳ ${libelle} vaut 0 — à vérifier`
-      : `↳ écart de ${Math.round(ecart * 100)} % avec ${libelle} — à vérifier`
+      ? `${libelle} vaut 0 — à vérifier`
+      : `Écart de ${Math.round(ecart * 100)} % avec ${libelle} — à vérifier`
   };
 }
 

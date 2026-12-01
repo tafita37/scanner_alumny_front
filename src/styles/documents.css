@@ -10,22 +10,22 @@
 
 /* Zone de dépôt */
 .drop {
-  border: 2px dashed var(--line-strong);
-  border-radius: var(--r-l);
-  background: repeating-linear-gradient(45deg, #f7fafe 0 10px, #fdfeff 10px 20px);
-  padding: 30px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-m);
+  background: #f7fafe;
+  padding: 28px;
   display: flex; flex-direction: column; align-items: center; gap: 5px;
   text-align: center;
   transition: border-color .18s, background .18s;
 }
 .drop.is-over { border-color: var(--blue); background: var(--blue-soft); }
 .drop { cursor: pointer; }
-.drop:hover, .drop:focus-visible { border-color: var(--blue-2); outline: none; }
+.drop:hover, .drop:focus-visible { border-color: var(--blue-2); background: var(--surface); outline: none; }
 .drop-ico {
-  width: 48px; height: 48px; border-radius: 15px;
+  width: 40px; height: 40px; border-radius: var(--r-m);
   background: var(--pale); color: var(--blue-dark);
-  display: grid; place-items: center; font-size: 21px;
-  margin-bottom: 4px;
+  display: grid; place-items: center;
+  margin-bottom: 6px;
 }
 .drop b { color: var(--blue); font-family: var(--font-title); font-size: 16px; }
 
@@ -33,14 +33,14 @@
 .files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .files li {
   display: flex; align-items: center; gap: 12px;
-  border: 1px solid var(--line); border-radius: var(--r-m);
-  padding: 11px 13px;
-  animation: rise .35s ease both;
+  border: 1px solid var(--line); border-radius: var(--r-s);
+  padding: 10px 12px;
+  animation: rise .2s ease both;
 }
 .file-ico {
   width: 34px; height: 40px; flex: none; border-radius: 5px;
   background: var(--sky-soft); color: #2c6b76;
-  display: grid; place-items: center; font-size: 10px; font-weight: bold;
+  display: grid; place-items: center; font-size: 9.5px; font-weight: bold; text-transform: uppercase;
   border: 1px solid #cfe3e8;
 }
 .files li { cursor: pointer; transition: border-color .18s, background .18s; }
@@ -75,20 +75,20 @@
 .pipe li span:not(.pipe-n):not(.pipe-s) { font-size: 12px; color: var(--ink-soft); }
 .pipe-n {
   width: 26px; height: 26px; flex: none; border-radius: 50%;
-  background: #e9edf6; color: var(--ink-soft);
+  background: #e9edf6; color: var(--ink-soft); border: 1px solid transparent;
   display: grid; place-items: center; font-size: 12px; font-weight: bold;
 }
 .pipe li > div { flex: 1; }
 .pipe-s { font-size: 12px; color: var(--ink-faint); white-space: nowrap; }
 .pipe li.is-run { background: var(--blue-soft); border-color: #cddcfa; }
-.pipe li.is-run .pipe-n { background: var(--blue); color: #fff; }
-.pipe li.is-ok .pipe-n { background: var(--ok-bg); color: var(--ok); }
+.pipe li.is-run .pipe-n { background: var(--blue); color: #fff; border-color: var(--blue); }
+.pipe li.is-ok .pipe-n { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
 .pipe li.is-ok .pipe-s { color: var(--ok); }
 .pipe li.is-skip { opacity: .55; }
-.pipe li.is-warn .pipe-n { background: var(--warn-bg); color: var(--warn); }
+.pipe li.is-warn .pipe-n { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
 .pipe li.is-warn .pipe-s { color: var(--warn); }
 .pipe li.is-err { background: var(--bad-bg); border-color: #eccfce; }
-.pipe li.is-err .pipe-n { background: var(--bad); color: #fff; }
+.pipe li.is-err .pipe-n { background: var(--bad); color: #fff; border-color: var(--bad); }
 .pipe li.is-err .pipe-s { color: var(--bad); }
 .pipe li.is-run .pipe-s { color: var(--blue); }
 
@@ -100,11 +100,11 @@
 .journal {
   list-style: none; margin: 0; padding: 10px 12px;
   max-height: 168px; overflow: auto;
-  background: #f7f9fd; border: 1px solid var(--line); border-radius: var(--r-m);
+  background: #f7f9fd; border: 1px solid var(--line); border-radius: var(--r-s);
   display: flex; flex-direction: column; gap: 4px;
   font-size: 12px; color: var(--ink-soft);
 }
-.journal li { display: flex; gap: 10px; animation: rise .25s ease both; }
+.journal li { display: flex; gap: 10px; }
 .journal .mono { color: var(--ink-faint); font-size: 11px; flex: none; padding-top: 1px; }
 .journal .j-ok { color: var(--ok); }
 .journal .j-gold { color: #96682a; }
@@ -112,11 +112,11 @@
 
 .select-s { padding: 5px 10px; font-size: 12.5px; max-width: 220px; }
 .toast-bad { background: var(--bad); }
-code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: #eef2f9; padding: 1px 5px; border-radius: 4px; }
+code { font-family: var(--font-mono); font-size: 12px; background: #eef2f9; padding: 1px 5px; border-radius: 4px; }
 
 /* JSON & extraction */
 .json {
-  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 12.5px; line-height: 1.65;
   background: #f7f9fd; border: 1px solid var(--line);
   border-radius: var(--r-m); padding: 16px;
@@ -134,7 +134,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background:
 .complet-row { display: flex; align-items: center; gap: 9px; font-size: 13px; }
 .complet-row .ic {
   width: 20px; height: 20px; border-radius: 50%; flex: none;
-  display: grid; place-items: center; font-size: 11px; font-weight: bold;
+  display: grid; place-items: center;
   background: var(--ok-bg); color: var(--ok);
 }
 .complet-row.ko .ic { background: var(--warn-bg); color: var(--warn); }
@@ -142,7 +142,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background:
 .anos { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .anos li {
   display: flex; align-items: flex-start; gap: 11px;
-  background: rgba(255,255,255,.78);
+  background: var(--surface);
   border: 1px solid #eee0c9;
   border-radius: var(--r-s);
   padding: 11px 13px; font-size: 13px;
@@ -165,7 +165,6 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background:
 @media (max-width: 1240px) { .doc-cols { gap: 16px; } }
 @media (max-width: 860px) {
   .drop { padding: 20px 14px; border-radius: var(--r-m); }
-  .drop-ico { width: 40px; height: 40px; font-size: 18px; }
   .files li { flex-wrap: wrap; gap: 9px; }
   .files li .badge { order: 4; }
   .pipe li { align-items: flex-start; }

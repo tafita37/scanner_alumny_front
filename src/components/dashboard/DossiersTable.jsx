@@ -10,6 +10,7 @@ import Card, { CardHead } from "@/components/ui/Card";
 import Badge, { StatusBadge } from "@/components/ui/Badge";
 import Chip from "@/components/ui/Chip";
 import { Table, TableWrap } from "@/components/ui/Misc";
+import Icon from "@/components/ui/Icon";
 
 /* dossiers : champ `dossiers` de GET /api/companies/dashboard/ */
 export default function DossiersTable({ dossiers }) {
@@ -97,7 +98,7 @@ export default function DossiersTable({ dossiers }) {
                   <td className="small faint nowrap">{dateCourte(d.derniere_activite) ?? "—"}</td>
                   <td>
                     <div className="tbl-actions">
-                      <Link className="btn btn-icon" href={lienDossier(ref, d.etape)} title="Ouvrir le dossier">→</Link>
+                      <Link className="btn btn-icon" href={lienDossier(ref, d.etape)} title="Ouvrir le dossier" aria-label="Ouvrir le dossier"><Icon name="suivant" /></Link>
                     </div>
                   </td>
                 </tr>

@@ -13,6 +13,7 @@ import { useCockpit } from "@/components/cockpit/useCockpit";
 import { MOTEURS } from "@/data/moteurs";
 import { SECTEUR_MOTEUR } from "@/lib/cockpit";
 import { useUi } from "@/context/UiContext";
+import Icon from "@/components/ui/Icon";
 
 /* Étape 4 du dossier d'audit : résultats du moteur de calcul du secteur (GET …/cockpit/).
    Score de santé, comparatif marché et leviers restent illustratifs tant qu'ils ne sont pas calculés.
@@ -67,7 +68,7 @@ export default function EtapeCockpit({ dossier, onSuivant, onCompleter, onDocume
         <div className="row gap-s">
           <Badge tone="sky">Moteur {secteur}</Badge>
           <button className="btn btn-ghost btn-s" type="button" onClick={recharger} disabled={encours}>
-            ↻ Recalculer
+            <Icon name="rafraichir" /> Recalculer
           </button>
         </div>
         <button className="btn btn-gold" type="button" onClick={validerResultats} disabled={!cockpit}>
@@ -75,7 +76,7 @@ export default function EtapeCockpit({ dossier, onSuivant, onCompleter, onDocume
         </button>
       </div>
 
-      <Note tone="gold" ico="👁" className="mb">
+      <Note tone="gold" ico="voir" className="mb">
         <b>Vue interne.</b> Ce cockpit n&apos;est jamais montré au client : il ne reçoit que le rapport PDF
         généré à partir de ces résultats. Les blocs marqués <b>illustratif</b> sont des exemples, pas encore calculés.
       </Note>
@@ -83,7 +84,7 @@ export default function EtapeCockpit({ dossier, onSuivant, onCompleter, onDocume
       {encours && !cockpit ? (
         <div className="row muted"><Spinner /> Calcul du cockpit…</div>
       ) : erreur ? (
-        <Note tone="bad" ico="⚠">
+        <Note tone="bad" ico="alerte">
           {erreur}{" "}
           <button className="btn btn-ghost btn-s" type="button" onClick={recharger}>Réessayer</button>
         </Note>

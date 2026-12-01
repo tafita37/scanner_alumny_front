@@ -6,6 +6,7 @@ import RapportsAside from "@/components/rapports/RapportsAside";
 import { ApercuPdf, GenerationEnCours, TextesRediges } from "@/components/rapports/RapportSections";
 import { useRapport } from "@/components/rapports/useRapport";
 import { useUi } from "@/context/UiContext";
+import Icon from "@/components/ui/Icon";
 
 /* Étape 5 du dossier d'audit : génération du rapport PDF remis au client (une seule version,
    remplacée à chaque génération), aperçu et relecture des textes rédigés.
@@ -74,12 +75,12 @@ export default function EtapeRapport({ auditId, client, onGenere, onQuestions })
         <section className="col gap-l">
           {bloque && !enCours && (
             <div className="note note-gold">
-              <span className="note-ico">⚠</span>
+              <Icon name="alerte" size={18} className="note-ico" />
               <div className="grow">
                 Le questionnaire de l&apos;agent n&apos;est pas terminé : le rapport ne peut être généré
                 qu&apos;une fois le dernier tour passé.
                 <div className="mt-s">
-                  <button className="btn btn-s" type="button" onClick={onQuestions}>Terminer le questionnaire →</button>
+                  <button className="btn btn-s" type="button" onClick={onQuestions}>Terminer le questionnaire <Icon name="suivant" /></button>
                 </div>
               </div>
             </div>
@@ -89,14 +90,14 @@ export default function EtapeRapport({ auditId, client, onGenere, onQuestions })
 
           {generation.erreur && !enCours && (
             <div className="note note-bad">
-              <span className="note-ico">✕</span>
+              <Icon name="erreur" size={18} className="note-ico" />
               <span>{generation.erreur}</span>
             </div>
           )}
 
           {echec && (
             <div className="note note-bad">
-              <span className="note-ico">✕</span>
+              <Icon name="erreur" size={18} className="note-ico" />
               <div className="grow">
                 <b>La dernière génération a échoué.</b>
                 {existe && " La version précédente du rapport reste disponible."}

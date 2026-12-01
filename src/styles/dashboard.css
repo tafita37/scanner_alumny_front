@@ -1,21 +1,15 @@
 /* Page Tableau de bord */
 
+/* Salutation : bandeau teinté (aplat, sans dégradé) */
 .hello {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  background: linear-gradient(110deg, var(--sky-soft) 0%, var(--blue-soft) 60%, #fff 100%);
+  background: var(--blue-soft);
   border: 1px solid #dbe6f6;
-  border-radius: var(--r-l);
-  padding: 24px 28px;
+  border-left: 4px solid var(--blue);
+  border-radius: var(--r-m);
+  padding: 20px 24px;
 }
-.hello h1 { font-size: 25px; max-width: 720px; }
-.hello .hand { margin: 0 0 2px; }
-.hello-art {
-  width: 210px; height: 108px; flex: none;
-  background-color: rgba(255,255,255,.6);
-}
-@media (max-width: 900px) { .hello-art { display: none; } }
+.hello h1 { font-size: 22px; max-width: 760px; }
+.hello p { margin: 4px 0 0; }
 
 .dash-cols {
   display: grid;
@@ -29,15 +23,15 @@
 .todo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .todo li {
   display: flex; align-items: center; gap: 11px;
-  background: rgba(255,255,255,.8);
+  background: var(--surface);
   border: 1px solid #dde6f8;
-  border-radius: var(--r-m);
-  padding: 11px 12px;
+  border-radius: var(--r-s);
+  padding: 10px 12px;
 }
 .todo-ico {
-  width: 30px; height: 30px; flex: none; border-radius: 9px;
+  width: 30px; height: 30px; flex: none; border-radius: var(--r-s);
   background: var(--pale); color: var(--blue-dark);
-  display: grid; place-items: center; font-size: 13px;
+  display: grid; place-items: center;
 }
 
 /* Barres secteurs */
@@ -65,7 +59,7 @@
 
 .signaux { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .signaux li {
-  background: rgba(255,255,255,.75);
+  background: var(--surface);
   border: 1px solid #eee0c9;
   border-radius: var(--r-s);
   padding: 10px 12px;
@@ -74,14 +68,13 @@
 .signaux b { color: var(--blue); }
 .signaux span { display: block; font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
 
-.tbl .ref { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: var(--blue); font-weight: bold; }
+.tbl .ref { font-family: var(--font-mono); font-size: 12.5px; color: var(--blue); font-weight: bold; }
 .empty-row td { text-align: center; color: var(--ink-faint); padding: 34px; font-size: 13px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
-  .hello { flex-direction: column; padding: 18px; border-radius: var(--r-m); gap: 14px; }
-  .hello h1 { font-size: 20px; }
-  .hello-art { display: none; }
+  .hello { padding: 16px; }
+  .hello h1 { font-size: 19px; }
   .dash-cols { gap: 16px; }
   #q { width: 100% !important; }
   .card-head #q { order: 3; }

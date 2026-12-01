@@ -8,6 +8,7 @@ import { Bar, Placeholder, Spinner } from "@/components/ui/Misc";
 import { ModalActions } from "@/components/ui/Modal";
 import { useUi } from "@/context/UiContext";
 import { ACCEPT, FORMATS_ACCEPTES, apercuIframe, apercuImage, categorieDoc, titreDocument } from "@/lib/extraction";
+import Icon from "@/components/ui/Icon";
 
 /* Libellé, teinte du badge et avancement global (0-100) d'un document.
    L'extraction est un seul appel : pas d'avancement par étape pendant l'analyse. */
@@ -91,9 +92,7 @@ export default function DepotPieces({ docs, chargement, onRecharger, selection, 
     <Card>
       <CardHead>
         <h2>Dépôt de pièces</h2>
-        {enFile > 0
-          ? <Badge tone="ink">{enFile} en file d&apos;attente</Badge>
-          : <span className="hand">glisse-dépose tes fichiers 📄</span>}
+        {enFile > 0 && <Badge tone="ink">{enFile} en file d&apos;attente</Badge>}
       </CardHead>
 
       <div
@@ -107,7 +106,7 @@ export default function DepotPieces({ docs, chargement, onRecharger, selection, 
         onDragLeave={e => { e.preventDefault(); setSurvol(false); }}
         onDrop={e => { e.preventDefault(); setSurvol(false); deposer(e.dataTransfer.files); }}
       >
-        <div className="drop-ico">⇪</div>
+        <div className="drop-ico"><Icon name="deposer" size={20} /></div>
         <b>Dépose devis, factures et bilan comptable</b>
         <span className="small muted">{FORMATS_ACCEPTES} — 20 Mo max par fichier · extraction automatique des PDF</span>
         <span className="btn btn-soft btn-s mt-s">Parcourir les fichiers</span>
@@ -165,10 +164,10 @@ export default function DepotPieces({ docs, chargement, onRecharger, selection, 
                 </Badge>
                 <span className="tbl-actions" onClick={e => e.stopPropagation()}>
                   {(d.statut === "extrait" || d.statut === "erreur") && (
-                    <button className="btn btn-icon" type="button" title="Relancer l'extraction" disabled={d.suppression} onClick={() => onRelancer(d.id)}>↻</button>
+                    <button className="btn btn-icon" type="button" title="Relancer l'extraction" disabled={d.suppression} aria-label="Relancer l'extraction" onClick={() => onRelancer(d.id)}><Icon name="rafraichir" /></button>
                   )}
-                  <button className="btn btn-icon" type="button" title="Voir le fichier original" onClick={() => apercu(d)}>◱</button>
-                  <button className="btn btn-icon" type="button" title="Supprimer (fichier + référence)" disabled={d.suppression} onClick={() => confirmerSuppression(d)}>✕</button>
+                  <button className="btn btn-icon" type="button" title="Voir le fichier original" aria-label="Voir le fichier original" onClick={() => apercu(d)}><Icon name="voir" /></button>
+                  <button className="btn btn-icon" type="button" title="Supprimer (fichier + référence)" disabled={d.suppression} aria-label="Supprimer le fichier" onClick={() => confirmerSuppression(d)}><Icon name="supprimer" /></button>
                 </span>
               </li>
             );

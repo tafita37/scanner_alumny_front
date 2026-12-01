@@ -4,13 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import PageShell from "@/components/shell/PageShell";
 import KpiCard from "@/components/ui/KpiCard";
-import { Placeholder, Spinner } from "@/components/ui/Misc";
+import { Spinner } from "@/components/ui/Misc";
 import Note from "@/components/ui/Note";
 import DossiersTable from "@/components/dashboard/DossiersTable";
 import DashboardAside from "@/components/dashboard/DashboardAside";
 import { useUser } from "@/context/UserContext";
 import { getDashboard } from "@/lib/api";
 import { dateDuJourLongue } from "@/lib/dashboard";
+import Icon from "@/components/ui/Icon";
 
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 
@@ -26,15 +27,15 @@ function kpis({ compteurs, kpis: k }) {
       pied: `sur ${pluriel(compteurs.total, "dossier")} au total`
     },
     {
-      label: "Fuite détectée (cumul)", valeur: perte.valeur, suffixe: " €", blob: "var(--sky)",
+      label: "Fuite détectée (cumul)", valeur: perte.valeur, suffixe: " €",
       pied: surRapports(perte.nb_audits) + (perte.partielle ? " · estimation partielle" : "")
     },
     {
-      label: "Score moyen /100", valeur: k.score_moyen, blob: "var(--gold-soft)",
+      label: "Score moyen /100", valeur: k.score_moyen,
       pied: k.score_moyen === null ? "méthode de calcul à définir" : "sur les audits notés"
     },
     {
-      label: "Délai moyen d'audit", valeur: delai.valeur, suffixe: " j", blob: "var(--pale)",
+      label: "Délai moyen d'audit", valeur: delai.valeur, suffixe: " j",
       pied: delai.nb_audits > 0 ? `création → rapport, ${surRapports(delai.nb_audits)}` : surRapports(0)
     }
   ];
@@ -87,15 +88,12 @@ export default function DashboardView() {
       actions={
         <>
           <Link className="btn btn-ghost btn-s" href="/audits">Audits en cours</Link>
-          <Link className="btn" href="/nouveau-dossier">+ Nouvel audit</Link>
+          <Link className="btn" href="/nouveau-dossier"><Icon name="ajouter" /> Nouvel audit</Link>
         </>
       }
     >
       <section className="hello">
         <div>
-          <p className="hand">
-            {user.role === "Consultant" ? "Prêt pour un nouvel audit ?" : "Content de te revoir !"}
-          </p>
           <h1>
             Bonjour {prenom}
             {compteurs && (compteurs.a_traiter > 0
@@ -104,13 +102,10 @@ export default function DashboardView() {
           </h1>
           <p className="muted">{aujourdhui}{aujourdhui && resume ? " · " : ""}{resume}{resume ? "." : ""}</p>
         </div>
-        <Placeholder className="hello-art" aria-hidden="true">
-          illustration d&apos;accueil<br />(à fournir)
-        </Placeholder>
       </section>
 
       {erreur && (
-        <Note tone="gold" ico="!" className="mt">
+        <Note tone="gold" ico="attention" className="mt">
           Tableau de bord indisponible : {erreur}{" "}
           <button className="btn btn-ghost btn-s" type="button" onClick={charger}>Réessayer</button>
         </Note>

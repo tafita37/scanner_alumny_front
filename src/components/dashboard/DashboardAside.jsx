@@ -6,6 +6,7 @@ import Card, { CardHead } from "@/components/ui/Card";
 import { Bar } from "@/components/ui/Misc";
 import { lienDossier, refAudit } from "@/lib/dossiers";
 import { dateCourte, motifATraiter } from "@/lib/dashboard";
+import Icon from "@/components/ui/Icon";
 
 const TEINTES = { BTP: undefined, Services: "sky", Industrie: "gold" };
 
@@ -31,7 +32,7 @@ export default function DashboardAside({ aTraiter, repartition, total }) {
               const m = motifATraiter(t.motif, t.nb);
               return (
                 <li key={t.audit_id}>
-                  <span className="todo-ico">{m.ico}</span>
+                  <span className="todo-ico"><Icon name={m.ico} /></span>
                   <span className="grow">
                     <b>{t.company_name}</b><br />
                     <span className="small muted">

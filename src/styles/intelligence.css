@@ -35,7 +35,7 @@
 }
 .scatter-ax {
   position: absolute; bottom: 6px; right: 10px;
-  font-size: 10.5px; color: var(--ink-faint); font-family: ui-monospace, Menlo, monospace;
+  font-size: 10.5px; color: var(--ink-faint); font-family: var(--font-mono);
 }
 
 /* Sparklines matières premières */

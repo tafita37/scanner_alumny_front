@@ -9,6 +9,7 @@ import ExtractionPanel from "@/components/documents/ExtractionPanel";
 import { useExtractionDocuments } from "@/components/documents/useExtractionDocuments";
 import { detecterAnomalies } from "@/lib/extraction";
 import { useUi } from "@/context/UiContext";
+import Icon from "@/components/ui/Icon";
 
 /* Étape 2 du dossier d'audit : dépôt des pièces, extraction par l'API et relecture des champs.
    auditId : id de l'audit auquel rattacher les pièces · onSuivant : passe aux questions de l'agent */
@@ -61,7 +62,7 @@ export default function EtapeDocuments({ auditId, onSuivant }) {
               : "Au moins un document extrait est nécessaire pour que l'agent prépare ses questions."}
           </span>
           <button className="btn" type="button" disabled={Boolean(actifId) || enFile > 0 || !extraits.length} onClick={onSuivant}>
-            Passer aux questions →
+            Passer aux questions <Icon name="suivant" />
           </button>
         </div>
       </section>

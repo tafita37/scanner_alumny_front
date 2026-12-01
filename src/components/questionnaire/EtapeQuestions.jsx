@@ -12,6 +12,7 @@ import { useQuestionnaire } from "@/components/questionnaire/useQuestionnaire";
 import { useUi } from "@/context/UiContext";
 import { groupe } from "@/lib/format";
 import { decompte, formaterReponse, libelleTool, resumeArguments, STATUT_QUESTION } from "@/lib/questionnaire";
+import Icon from "@/components/ui/Icon";
 
 const pluriel = (n, mot, motPluriel = `${mot}s`) => `${n} ${n > 1 ? motPluriel : mot}`;
 
@@ -167,7 +168,7 @@ export default function EtapeQuestions({ auditId, onSuivant }) {
       {chargement.encours ? (
         <div className="row muted"><Spinner /> Chargement du questionnaire…</div>
       ) : chargement.erreur ? (
-        <Note tone="bad" ico="⚠">
+        <Note tone="bad" ico="alerte">
           {chargement.erreur}{" "}
           <button className="btn btn-ghost btn-s" type="button" onClick={recharger}>Réessayer</button>
         </Note>
@@ -177,7 +178,7 @@ export default function EtapeQuestions({ auditId, onSuivant }) {
 
           {enErreur && (
             <div className="note note-bad">
-              <span className="note-ico">⚠</span>
+              <Icon name="alerte" size={18} className="note-ico" />
               <div>
                 <b>{generation.erreur ?? `Le tour ${dernier.round_number} n'a pas pu être généré.`}</b>
                 {generation.errors.length > 0 && (
@@ -214,7 +215,7 @@ export default function EtapeQuestions({ auditId, onSuivant }) {
               <Enquete appels={enquetes[dernierOk.id]} />
               <div className="row-end mt">
                 <button className="btn btn-gold" type="button" onClick={generer}>
-                  Générer un tour supplémentaire →
+                  Générer un tour supplémentaire <Icon name="suivant" />
                 </button>
               </div>
             </IaBlock>
@@ -274,7 +275,7 @@ export default function EtapeQuestions({ auditId, onSuivant }) {
                       : "Une fois le tour validé, ses réponses ne pourront plus être modifiées."}
                   </span>
                   <button className="btn btn-gold" type="button" disabled={!peutValider} onClick={generer}>
-                    Valider le tour {courant.round_number} &amp; générer la suite →
+                    Valider le tour {courant.round_number} &amp; générer la suite <Icon name="suivant" />
                   </button>
                 </div>
               )}
@@ -298,7 +299,7 @@ export default function EtapeQuestions({ auditId, onSuivant }) {
             ? "Questionnaire terminé : vous pouvez passer au cockpit."
             : "Le cockpit reste accessible avant la fin du questionnaire."}
         </span>
-        <button className="btn" type="button" onClick={passerAuCockpit}>Passer au cockpit →</button>
+        <button className="btn" type="button" onClick={passerAuCockpit}>Passer au cockpit <Icon name="suivant" /></button>
       </div>
     </div>
   );

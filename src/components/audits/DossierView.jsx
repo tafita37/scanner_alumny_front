@@ -13,6 +13,7 @@ import EtapeCockpit from "@/components/cockpit/EtapeCockpit";
 import EtapeRapport from "@/components/rapports/EtapeRapport";
 import { useDossiers } from "@/context/DossiersContext";
 import { ETAPES_AUDIT, lienDossier } from "@/lib/dossiers";
+import Icon from "@/components/ui/Icon";
 
 /* Page d'un dossier d'audit : les 5 étapes s'enchaînent ici.
    On peut revenir sur toute étape déjà atteinte, jamais sauter au-delà. */
@@ -69,7 +70,7 @@ export default function DossierView({ refDossier, etapeDemandee }) {
         <>
           <Badge tone="sky">{dossier.secteur}</Badge>
           <StatusBadge statut={dossier.statut} />
-          <Link className="btn btn-ghost btn-s" href="/audits">← Audits</Link>
+          <Link className="btn btn-ghost btn-s" href="/audits"><Icon name="retour" /> Audits</Link>
         </>
       }
     >

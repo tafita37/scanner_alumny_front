@@ -6,6 +6,7 @@ import { Table, TableWrap } from "@/components/ui/Misc";
 import {
   COLONNES_LIGNES, SOURCES, aFournirParDocument, libellesManquants, statutEntree, valeurAvecUnite
 } from "@/lib/cockpit";
+import Icon from "@/components/ui/Icon";
 
 /* Données d'entrée du moteur, chacune avec sa source ; celles qui manquent sont signalées.
    onCompleter : ouvre l'étape des questions de l'agent · onDocuments : ouvre le dépôt de pièces */
@@ -53,7 +54,7 @@ export function DonneesEntree({ entrees, secteur, onCompleter, onDocuments }) {
             À demander au dirigeant : {aDemander.map(e => e.label).join(", ")}.
           </span>
           <button className="btn btn-soft btn-s" type="button" onClick={onCompleter}>
-            Compléter via les questions de l&apos;agent →
+            Compléter via les questions de l&apos;agent <Icon name="suivant" />
           </button>
         </div>
       )}
@@ -63,7 +64,7 @@ export function DonneesEntree({ entrees, secteur, onCompleter, onDocuments }) {
             Seul un document peut fournir : {aFournir.map(e => e.label).join(", ")}.
           </span>
           <button className="btn btn-ghost btn-s" type="button" onClick={onDocuments}>
-            Ajouter des documents →
+            Ajouter des documents <Icon name="suivant" />
           </button>
         </div>
       )}
@@ -181,7 +182,6 @@ export function DetailCalcul({ etapes }) {
     <Card className="mt">
       <CardHead>
         <h2>Détail du calcul</h2>
-        <span className="hand">tout est traçable ✦</span>
       </CardHead>
       <p className="hint" style={{ margin: "-8px 0 14px" }}>
         Chaque étape est calculée par le moteur à partir des données d&apos;entrée : les résultats ne sont jamais
@@ -213,7 +213,7 @@ export function Controles({ controles, onValider }) {
       <ul className="checks">
         {controles.map(({ ok, texte }) => (
           <li className={ok ? undefined : "warn"} key={texte}>
-            <span className="ic">{ok ? "✓" : "!"}</span>{texte}
+            <span className="ic"><Icon name={ok ? "valider" : "attention"} size={13} strokeWidth={2.25} /></span>{texte}
           </li>
         ))}
       </ul>

@@ -5,6 +5,7 @@ import { CardHead } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import { IaBlock, IaSrc, IaTag } from "@/components/ui/Ia";
 import { useUi } from "@/context/UiContext";
+import Icon from "@/components/ui/Icon";
 
 /* anomalies : [{ id, score, titre, detail, source }] calculées sur les documents extraits */
 export default function AnomaliesDetectees({ anomalies, nbExtraits }) {
@@ -50,8 +51,8 @@ export default function AnomaliesDetectees({ anomalies, nbExtraits }) {
                   <Badge tone={q === "confirme" ? "bad" : "ink"}>{q === "confirme" ? "confirmé" : "écarté"}</Badge>
                 ) : (
                   <span className="tbl-actions">
-                    <button className="btn btn-icon" type="button" title="Confirmer le signal" onClick={() => qualifier(a.id, "confirme")}>✓</button>
-                    <button className="btn btn-icon" type="button" title="Écarter le signal" onClick={() => qualifier(a.id, "ecarte")}>✕</button>
+                    <button className="btn btn-icon" type="button" title="Confirmer le signal" aria-label="Confirmer le signal" onClick={() => qualifier(a.id, "confirme")}><Icon name="valider" /></button>
+                    <button className="btn btn-icon" type="button" title="Écarter le signal" aria-label="Écarter le signal" onClick={() => qualifier(a.id, "ecarte")}><Icon name="fermer" /></button>
                   </span>
                 )}
               </li>

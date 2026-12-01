@@ -18,7 +18,7 @@
   font-size: 13.5px;
 }
 .sec-n {
-  width: 24px; height: 24px; flex: none; border-radius: 7px;
+  width: 24px; height: 24px; flex: none; border-radius: var(--r-s);
   background: var(--blue-soft); color: var(--blue);
   display: grid; place-items: center; font-size: 11.5px; font-weight: bold;
 }
@@ -29,7 +29,7 @@
 .rp-errors { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; }
 
 /* Rapport actuel */
-.preview-card { position: sticky; top: 92px; }
+.preview-card { position: sticky; top: 84px; }
 .rp-meta { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .rp-meta div { display: flex; justify-content: space-between; gap: 12px; }
 .rp-meta dt { color: var(--ink-soft); }
@@ -49,7 +49,7 @@
 .rp-p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.55; }
 .rp-list { margin: 0 0 8px; padding-left: 20px; font-size: 13.5px; display: flex; flex-direction: column; gap: 4px; }
 .rp-details { margin-top: 14px; font-size: 13px; }
-.rp-details summary { cursor: pointer; font-weight: bold; color: #8d6222; }
+.rp-details summary { cursor: pointer; font-weight: bold; color: var(--gold-ink); }
 .rp-dl { margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px; }
 .rp-dl dt { font-weight: bold; }
 .rp-dl dd { margin: 2px 0 0; color: var(--ink-soft); line-height: 1.5; }

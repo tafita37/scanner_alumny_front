@@ -28,7 +28,7 @@ export default function EtapeConsentement({ dossier, horodatage, onOptin, onPrec
         </p>
       </div>
 
-      <Note ico="⏱" className="mt">
+      <Note ico="horloge" className="mt">
         Texte affiché + horodatage conservés comme preuve. Conservation des champs nominatifs :
         3 ans à compter du <b>dernier dossier</b> de ce client.
       </Note>

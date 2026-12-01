@@ -9,6 +9,7 @@ import Card from "@/components/ui/Card";
 import Note from "@/components/ui/Note";
 import { Spinner } from "@/components/ui/Misc";
 import { listerClients } from "@/lib/api";
+import Icon from "@/components/ui/Icon";
 
 export default function ClientsView() {
   const [clients, setClients] = useState(null);
@@ -54,9 +55,9 @@ export default function ClientsView() {
     <PageShell
       section="Pilotage"
       title="Clients / Entreprises"
-      actions={<Link className="btn" href="/nouveau-dossier">+ Nouvel audit</Link>}
+      actions={<Link className="btn" href="/nouveau-dossier"><Icon name="ajouter" /> Nouvel audit</Link>}
     >
-      <Note tone="blue" ico="◍" className="mb">
+      <Note tone="blue" ico="info" className="mb">
         La fiche <b>Client</b> est pérenne et indépendante des audits : un même SIREN peut porter plusieurs{" "}
         <b>Dossiers</b> dans le temps (audit initial, puis audit de suivi). Le SIREN est unique sur le Client,
         le SIRET est porté par chaque Dossier.
